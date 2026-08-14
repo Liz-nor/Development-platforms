@@ -68,7 +68,7 @@ router.get('/:id/article', async (req, res) => {
     SELECT
         articles.id,
         articles.title,
-        articles.body,
+        articles.content,
         articles.category,
         articles.submitted_by,
         articles.created_at
@@ -95,7 +95,7 @@ router.get('/:id/article-with-user', async (req, res) => {
     SELECT
     articles.id,
     articles.title,
-    articles.body,
+    articles.content,
     articles.category,
     articles.submitted_by,
     articles.created_at,

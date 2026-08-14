@@ -14,7 +14,7 @@ router.get('/', async (req, res) => {
     SELECT
         articles.id,
         articles.title,
-        articles.body,
+        articles.content,
         articles.category,
         articles.submitted_by,
         articles.created_at,
@@ -36,18 +36,18 @@ router.get('/', async (req, res) => {
 // POST /articles - Create an article (requires authentication)
 router.post('/', authenticateToken, validateArticleData, async (req, res) => {
   try {
-    const { title, body, category } = req.body;
+    const { title, content, category } = req.body;
     const submittedBy = req.user!.id;
 
     const [result]: [ResultSetHeader, any] = await pool.execute(
-      'INSERT INTO articles (title, body, category, submitted_by) VALUES (?, ?, ?, ?)',
-      [title, body, category, submittedBy],
+      'INSERT INTO articles (title, content, category, submitted_by) VALUES (?, ?, ?, ?)',
+      [title, content, category, submittedBy],
     );
 
     const article: Article = {
       id: result.insertId,
       title,
-      body,
+      content,
       category,
       submitted_by: submittedBy,
       created_at: new Date(),
